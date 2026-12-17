@@ -1,0 +1,11 @@
+body{margin:0;font-family:system-ui,sans-serif;background:#f3f6f4;color:#17291f}
+nav{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;padding:1rem;background:#14532d;color:#fff}
+nav a{color:#fff} nav button{margin-left:auto}
+main{max-width:40rem;margin:auto;padding:1rem}
+form{display:grid;gap:.75rem}
+input,textarea,select,button{font:inherit;padding:.6rem;border:1px solid #8aa394;border-radius:4px}
+button{background:#166534;color:#fff;cursor:pointer}
+article{background:#fff;padding:1rem;margin:.75rem 0;border-left:8px solid #dc2626}
+article.InProgress{border-color:#d97706} article.Collected{border-color:#16a34a}
+article div{display:flex;gap:.75rem;margin-top:.5rem;align-items:center}
+.error{color:#b91c1c;margin:0}
