@@ -16,7 +16,14 @@ export default function Admin() {
   return (
     <>
       <h1>Admin dashboard</h1>
-      <p><strong>{statuses.map((s) => `${s}: ${list.filter((r) => r.status === s).length}`).join(", ")}</strong></p>
+      <div className="stats">
+        {statuses.map((s) => (
+          <div key={s} className={"stat " + s.replace(" ", "")}>
+            <b>{list.filter((r) => r.status === s).length}</b>
+            <span>{s}</span>
+          </div>
+        ))}
+      </div>
       <select value={filter} onChange={(e) => setFilter(e.target.value)}>
         {["All", ...statuses].map((s) => <option key={s}>{s}</option>)}
       </select>
