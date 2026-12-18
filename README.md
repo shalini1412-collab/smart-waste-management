@@ -32,7 +32,9 @@ Client: VITE_API_URL
 - Admin: admin@test.com / Admin@123
 
 ## Live link
-Not deployed. A screen recording of the app running locally is submitted.
+App: https://smart-waste-client.onrender.com
+API: https://smart-waste-management-ygbz.onrender.com
+Note: the free server may take about a minute to wake up.
 
 ## AI prompts used
 1. "My project is 2 can you help me doing it, I need to follow all the guidelines."
