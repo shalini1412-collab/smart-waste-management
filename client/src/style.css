@@ -50,3 +50,14 @@ article div button:last-child:not(:only-child){background:#dc2626;box-shadow:0 6
 .step h3{margin:.5rem 0 .3rem;color:var(--d)}
 .step p{margin:0;color:var(--mut);font-size:.92rem}
 @media(max-width:560px){.steps{grid-template-columns:1fr}.hero h1{font-size:2rem}}
+.stats.four{grid-template-columns:repeat(4,1fr)}
+.stat.Rating{border-color:#f59e0b}
+.stars{color:#f59e0b;letter-spacing:2px}
+.quote{margin:.7rem 0 0;padding:.6rem .9rem;background:#fffbeb;border-radius:10px;font-size:.92rem}
+article div.fb{display:grid;gap:.6rem;width:100%;background:#f0f7f2;border-radius:14px;padding:1rem;align-items:stretch}
+.pick{display:flex;align-items:center;gap:.2rem}
+.pick button.star{background:none;box-shadow:none;color:#d1d5db;font-size:1.8rem;padding:0 .1rem}
+.pick button.star.on{color:#f59e0b}
+.pick button.star:hover{transform:none;box-shadow:none;color:#f59e0b}
+.pick small{margin-left:.6rem}
+@media(max-width:560px){.stats.four{grid-template-columns:1fr 1fr}}

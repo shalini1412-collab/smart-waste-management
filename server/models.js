@@ -14,4 +14,7 @@ export const Report = mongoose.model("WasteReport", new mongoose.Schema({
   status: { type: String, enum: ["Reported", "In Progress", "Collected"], default: "Reported" },
   reportedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
   date: { type: Date, default: Date.now },
+    rating: { type: Number, min: 1, max: 5 },
+  feedback: { type: String, trim: true, maxlength: 300 },
 }));
+  

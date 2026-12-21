@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api";
 import ReportCard from "./ReportCard";
+import Feedback from "./Feedback";
 
 export default function MyReports() {
   const [list, setList] = useState([]);
@@ -24,6 +25,7 @@ export default function MyReports() {
             <Link to="/report" state={r}>Edit</Link>
             <button onClick={() => remove(r._id)}>Delete</button>
           </>}
+          {r.status === "Collected" && !r.rating && <Feedback r={r} onDone={load} />}
         </ReportCard>
       ))}
     </>

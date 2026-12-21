@@ -63,6 +63,16 @@ app.delete("/api/reports/:id", auth, async (req, res) => {
   r ? res.json({ message: "Deleted" }) : fail(res, 403, "Cannot delete this report");
 });
 
+app.patch("/api/reports/:id/feedback", auth, only("user"), async (req, res) => {
+  const rating = Number(req.body?.rating);
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return fail(res, 400, "Rating must be 1 to 5");
+  const feedback = String(req.body.feedback || "").slice(0, 300);
+  const r = await Report.findOneAndUpdate(
+    { _id: req.params.id, reportedBy: req.user.id, status: "Collected", rating: { $exists: false } },
+    { rating, feedback }, { new: true, runValidators: true });
+  r ? res.json(r) : fail(res, 403, "Feedback can be given once, on your own Collected report");
+});
+
 app.use((err, req, res, next) =>
   fail(res, err.code === 11000 || ["ValidationError", "CastError"].includes(err.name) ? 400 : 500,
     err.code === 11000 ? "Email already registered" : err.message));
