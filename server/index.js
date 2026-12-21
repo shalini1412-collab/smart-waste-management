@@ -66,6 +66,12 @@ app.delete("/api/reports/:id", auth, async (req, res) => {
 app.use((err, req, res, next) =>
   fail(res, err.code === 11000 || ["ValidationError", "CastError"].includes(err.name) ? 400 : 500,
     err.code === 11000 ? "Email already registered" : err.message));
+ 
+app.get("/api/stats", async (req, res) => {
+  const rows = await Report.aggregate([{ $group: { _id: "$status", n: { $sum: 1 } } }]);
+  const count = (s) => rows.find((r) => r._id === s)?.n || 0;
+  res.json({ Reported: count("Reported"), "In Progress": count("In Progress"), Collected: count("Collected") });
+});    
 
 await mongoose.connect(process.env.MONGO_URI);
 app.listen(process.env.PORT || 5000, () => console.log("Server running"));
